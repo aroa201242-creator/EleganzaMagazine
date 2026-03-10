@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELEGANZA: El Arte de Redescubrirte</title>
+
+<meta name="description" content="Eleganza Magazine es una revista digital sobre moda, tendencias, estilo personal y cultura contemporánea.">
+<meta name="keywords" content="revista de moda, fashion magazine, eleganza magazine, tendencias moda, estilo personal">
+<meta name="author" content="Aroa Arévalo Abascal">
+
+<meta property="og:title" content="Eleganza Magazine - El Arte de Redescubrirte">
+<meta property="og:description" content="Revista digital sobre moda, tendencias y estilo personal">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.eleganzamagazine.com/preview.jpg">
+
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Magazine",
+ "name": "Eleganza Magazine",
+ "url": "https://www.eleganzamagazine.com",
+ "description": "Revista digital sobre moda, tendencias, estilo y cultura contemporánea.",
+ "publisher": {
+   "@type": "Organization",
+   "name": "Eleganza Editorial Unit"
+ },
+ "editor": {
+   "@type": "Person",
+   "name": "Aroa Arévalo Abascal"
+ },
+ "inLanguage": "es"
+}
+</script>
+
+<link rel="canonical" href="https://www.eleganzamagazine.com">
+
+<link rel="icon" type="image/png" href="assets/IMG/logo.png">
+<link rel="apple-touch-icon" href="assets/IMG/logo.png">
+
+  
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Lato:wght@300;400;700&display=swap');
+
+        :root {
+            --brand-burgundy: #800020; 
+            --brand-dark: #1A1A1A;
+            --brand-beige: #F9F8F6;
+            
+            --font-display: "Didot", "Bodoni MT", "Brown Sugar", "Playfair Display", serif;
+            --font-body: "Baskerville", "Libre Baskerville", "Baskerville Old Face", serif;
+            --font-sans: 'Lato', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: var(--font-body); 
+            background-color: var(--brand-beige); 
+            color: var(--brand-dark); 
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, .title-lux, .serif-font {
+            font-family: var(--font-display);
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            line-height: 1.1;
+            color: var(--brand-burgundy);
+        }
+
+        p, .text-body, li, .content-block {
+            font-family: var(--font-body);
+            font-size: 1.125rem;
+            color: #1A1A1A;
+        }
+
+        .section-padding { padding: 8rem 0; }
+        
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 1s cubic-bezier(0.4, 0, 0.2, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .dropcap::first-letter {
+            font-family: var(--font-display);
+            float: left;
+            font-size: 5rem;
+            line-height: 0.7;
+            padding-top: 0.5rem;
+            padding-right: 0.75rem;
+            color: var(--brand-burgundy);
+            font-weight: 700;
+        }
+
+        #side-menu {
+            transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+            transform: translateX(100%);
+        }
+        #side-menu.open { transform: translateX(0); }
+
+        .menu-overlay {
+            display: none;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(8px);
+        }
+        .menu-overlay.open { display: block; }
+
+        .btn-luxe {
+            font-family: var(--font-sans);
+            letter-spacing: 0.3em;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .body-btn.active {
+            background-color: var(--brand-burgundy) !important;
+            color: white !important;
+            border-color: var(--brand-burgundy) !important;
+        }
+
+        .nav-item-hover:hover {
+            color: var(--brand-burgundy);
+            transform: translateX(10px);
+        }
+
+        #generated-hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.6);
+        }
+
+        .footer-link {
+            color: white;
+            transition: color 0.3s;
+        }
+        .footer-link:hover { color: var(--brand-burgundy); }
+
+        .news-card {
+            transition: all 0.4s ease;
+            border-bottom: 1px solid rgba(128, 0, 32, 0.1);
+        }
+        .news-card:hover {
+            background-color: white;
+            padding-left: 20px;
+        }
+
+        /* Tamaño reducido de las imágenes de cuerpo - Ajustado a 100px */
+        .body-type-img {
+            width: 120px; 
+            height: 150px;
+            float: right;
+            margin-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            border-radius: 4px;
+            filter: grayscale(20%);
+            transition: transform 0.3s ease;
+        }
+        .body-type-img:hover { transform: scale(1.1); }
+
+
+        .eleganza-pattern-bg {
+            position: relative;
+            background-color: #0d0d0d;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120' viewBox='0 0 240 120'%3E%3Ctext x='50%25' y='50%25' font-family='serif' font-weight='bold' font-size='22' fill='%23ffffff' fill-opacity='0.04' text-anchor='middle' dominant-baseline='middle' letter-spacing='0.2em'%3EELEGANZA%3C/text%3E%3C/svg%3E");
+            background-repeat: repeat;
+        }
+        
+        .overlay-dark {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(26,26,26,0.85) 0%, rgba(10,10,10,0.98) 100%);
+            backdrop-filter: blur(1px);
+        }
+
+        .text-burgundy-glow {
+            color: var(--brand-burgundy);
+            text-shadow: 0 0 15px rgba(128, 0, 32, 0.4);
+            font-weight: 800;
+        }
+
+        .magazine-page {
+            background: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+        .magazine-page:hover { transform: translateY(-10px) rotate(1deg); }
+        
+        .page-fold {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(0,0,0,0.03) 0%, rgba(0,0,0,0) 5%, rgba(0,0,0,0) 95%, rgba(0,0,0,0.03) 100%);
+            pointer-events: none;
+        }
+
+        #news-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        #news-modal.open { display: flex; }
+
+        /* Estilos para imágenes pequeñas en el artículo */
+        .article-img-small {
+            width: 250px;
+            height: auto;
+            border-radius: 4px;
+            margin: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 1px solid #eee;
+        }
+        .img-left { float: left; margin-left: 0; margin-right: 2rem; }
+        .img-right { float: right; margin-right: 0; margin-left: 2rem; }
+
+        @media (max-width: 640px) {
+.article-img-small {
+float: none;
+width: 100%;
+margin: 1.5rem 0;
+}
+}
+
+/* Imagen de fondo del hero */
+.hero-background {
+background-image: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.75)), url("assets/IMG/eleganza.png");
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+}
+      
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navegación -->
+    <nav class="fixed top-0 w-full z-50 bg-[#F9F8F6]/80 backdrop-blur-lg border-b border-gray-100 py-4 px-6 flex justify-between items-center">
+        <div class="text-2xl font-bold tracking-[0.3em] uppercase title-lux">Eleganza</div>
+        <button onclick="toggleMenu()" class="p-2 focus:outline-none flex flex-col space-y-1.5 items-end group">
+            <span class="w-8 h-0.5 bg-black"></span>
+            <span class="w-5 h-0.5 bg-black group-hover:w-8 transition-all group-hover:bg-[#800020]"></span>
+            <span class="w-8 h-0.5 bg-black"></span>
+        </button>
+    </nav>
+
+    <!-- Menú Lateral -->
+    <div id="menu-overlay" class="menu-overlay fixed inset-0 z-[60]" onclick="toggleMenu()"></div>
+
+    <aside id="side-menu" class="fixed right-0 top-0 h-full w-full max-w-sm bg-[#1A1A1A] text-white z-[70] p-12 flex flex-col shadow-2xl">
+        <button onclick="toggleMenu()" class="self-end text-4xl mb-12 hover:text-[#800020] transition">&times;</button>
+        <div class="flex flex-col space-y-4 text-xl uppercase tracking-widest title-lux">
+            <a href="#la-moda" onclick="toggleMenu()" class="nav-item-hover group flex items-center gap-4 text-white">
+                <span class="text-xs text-gray-500">01</span> La Moda
+            </a>
+            <a href="#tendencias" onclick="toggleMenu()" class="nav-item-hover group flex items-center gap-4 text-white">
+                <span class="text-xs text-gray-500">02</span> Tendencias
+            </a>
+            <a href="#tipos-de-cuerpos" onclick="toggleMenu()" class="nav-item-hover group flex items-center gap-4 text-white">
+                <span class="text-xs text-gray-500">03</span> Tipos de Cuerpos
+            </a>
+            <a href="#que-me-pongo" onclick="toggleMenu()" class="nav-item-hover group flex items-center gap-4 text-white">
+                <span class="text-xs text-gray-500">04</span> ¿Qué me pongo?
+            </a>
+            <a href="#noticias" onclick="toggleMenu()" class="nav-item-hover group flex items-center gap-4 text-white">
+                <span class="text-xs text-gray-500">05</span> Noticias actuales
+            </a>
+        </div>
+        
+        <div class="mt-12 pt-8 border-t border-white/10">
+            <p class="text-[10px] uppercase tracking-[0.4em] text-[#800020] mb-4 font-bold">Contacto Editorial</p>
+            <a href="mailto:aroa201242@gmail.com" class="text-sm hover:text-[#800020] transition-colors lowercase tracking-wider text-white">aroa201242@gmail.com</a>
+        </div>
+
+        <div class="mt-auto pt-8 border-t border-white/10 text-[10px] uppercase tracking-[0.2em] text-gray-500">
+            ©️ <span class="current-year"></span> Eleganza Editorial Unit
+        </div>
+    </aside>
+
+    <!-- Hero Section -->
+    <header class="hero-background h-screen flex items-center justify-center relative overflow-hidden text-center px-6">
+       <div class="absolute inset-0 z-0" id="hero-image-container"></div>
+        <div class="relative z-10 bg-black/20 backdrop-blur-[2px] p-12 rounded-sm border border-white/10">
+            <h1 class="text-6xl md:text-9xl font-bold mb-4 tracking-tighter text-white drop-shadow-2xl title-lux" style="color: white;">ELEGANZA</h1>
+            <p class="text-xl md:text-2xl italic text-white/90 tracking-wide drop-shadow-md">"El arte de redescubrirte"</p>
+            <div class="w-20 h-[1px] bg-[#800020] mx-auto mt-10"></div>
+        </div>
+    </header>
+
+   <!-- Sección 1: La Moda -->
+    <section id="la-moda" class="section-padding bg-white overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-6xl mb-10 title-lux">1. La Moda</h2>
+                <div class="content-block text-xl md:text-2xl italic text-gray-700 bg-[#F9F8F6] p-8 md:p-12 rounded-lg border-l-8 border-[#800020] shadow-sm">
+                    "La moda es mucho más que un simple conjunto de prendas; es un <strong>lenguaje silencioso</strong>, una forma poderosa de expresión."
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal">
+                <div class="lg:col-span-7 content-block text-justify">
+                    <p class="dropcap">Cada elección que hacemos, cada accesorio o prenda que decidimos incorporar a nuestra vida diaria, refleja algo más profundo que solo la estética. La moda se convierte en una <strong>representación tangible de nuestra identidad</strong>, comunicando al mundo quiénes somos sin necesidad de pronunciar una sola palabra.</p>
+                    
+                    <!-- Imagen insertada a la izquierda -->
+                    <img src="assets/IMG/1.lamodaII.png" alt="[Imagen de La Moda II]" class="article-img-small img-left">
+
+                    <p class="mb-8">En este sentido, entendemos que la moda no es estática. Cuando una sociedad cambia, sus tendencias también lo hacen, convirtiéndose en un <strong>reflejo dinámico de la evolución humana</strong>. Es una herramienta que nos permite explorar diferentes versiones de nosotros mismos, adaptándonos a los tiempos pero manteniendo una esencia única.</p>
+
+                    <!-- Imagen insertada a la derecha -->
+                    <img src="assets/IMG/1.lamodaIII.png" alt="[Imagen de La Moda III]" class="article-img-small img-right">
+
+                    <p class="mb-8">Por ello, en Eleganza defendemos que el estilo personal es el equilibrio perfecto entre la <strong>consciencia individual</strong> y la apreciación artística. No se trata de seguir reglas impuestas, sino de utilizar el diseño como un vehículo para el <strong>empoderamiento personal</strong> y la confianza propia. Cada prenda es un pincelazo en el lienzo de nuestra propia historia.</p>
+                    
+                    <div class="clear-both"></div>
+                </div>
+
+                <div class="lg:col-span-5 space-y-8">
+                    <div class="bg-[#F9F8F6] p-8 rounded-xl shadow-sm border border-gray-100">
+                        <h3 class="text-center text-xs uppercase tracking-widest mb-8 text-gray-400">Impacto Dimensional</h3>
+                        <div class="h-[300px] relative">
+                            <canvas id="philosophyChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#800020] text-white p-8 rounded-sm shadow-xl transform lg:translate-x-[-10%] relative z-10">
+                        <h4 class="title-lux text-white text-2xl mb-4" style="color: white;">Empoderamiento</h4>
+                        <p class="text-sm opacity-90 leading-relaxed mb-4 text-white">
+                            Ponerte una prenda en tono <strong>burdeos profundo</strong> puede cambiar radicalmente tu perspectiva y tu actitud frente a los desafíos diarios.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 2: Tendencias -->
+<section id="tendencias" class="section-padding bg-[#800020] text-white">
+<div class="container mx-auto px-6 reveal text-center">
+
+<h2 class="title-display text-4xl md:text-6xl mb-6 font-black italic text-white">2. Tendencias </h2>
+<h3 class="text-xl italic text-white mb-8">Descubre lo último en moda y estilo</h3>
+
+<div class="max-w-3xl mx-auto mb-12 text-gray-600 leading-relaxed text-lg">
+<p>
+Desde los colores que marcan la temporada hasta los detalles que transforman cualquier look,
+estas tendencias aparecen en todo tipo de prendas y accesorios.
+</p>
+</div>
+
+<div class="flex flex-wrap justify-center gap-3 mb-16">
+
+<button onclick="updateTrend('colores', this)" class="trend-btn active px-6 py-2 border rounded-full btn-luxe">
+Colores
+</button>
+
+<button onclick="updateTrend('texturas', this)" class="trend-btn px-6 py-2 border rounded-full btn-luxe">
+Texturas
+</button>
+
+<button onclick="updateTrend('estilos', this)" class="trend-btn px-6 py-2 border rounded-full btn-luxe">
+Estilos
+</button>
+
+<button onclick="updateTrend('accesorios', this)" class="trend-btn px-6 py-2 border rounded-full btn-luxe">
+Accesorios
+</button>
+
+</div>
+
+<div id="trend-content" class="bg-white p-10 max-w-5xl mx-auto rounded-lg shadow-inner text-left min-h-[400px]">
+
+</div>
+
+</div>
+</section>
+    <!-- Sección 3: Tipos de Cuerpos -->
+    <section id="tipos-de-cuerpos" class="section-padding bg-white">
+        <div class="container mx-auto px-6 reveal text-center">
+            <h2 class="text-4xl title-lux mb-4 uppercase">3. TIPOS DE CUERPO</h2>
+            <h3 class="text-xl italic text-gray-500 mb-8">Guía para potenciar tu estilo</h3>
+            
+            <div class="max-w-3xl mx-auto mb-12 text-gray-600 leading-relaxed text-lg">
+                <p>La moda no busca cambiar tu cuerpo, sino ayudarte a entenderlo y sacarle el máximo partido. Cada silueta tiene características únicas y prendas que la favorecen especialmente.</p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-3 mb-16">
+                <button onclick="updateBodyType('reloj', this)" class="body-btn active px-6 py-2 border rounded-full btn-luxe">1. Reloj de Arena</button>
+                <button onclick="updateBodyType('rectangulo', this)" class="body-btn px-6 py-2 border rounded-full btn-luxe">2. Rectangular</button>
+                <button onclick="updateBodyType('manzana', this)" class="body-btn px-6 py-2 border rounded-full btn-luxe">3. Ovalado</button>
+                <button onclick="updateBodyType('triangulo', this)" class="body-btn px-6 py-2 border rounded-full btn-luxe">4. Pera</button>
+                <button onclick="updateBodyType('invertido', this)" class="body-btn px-6 py-2 border rounded-full btn-luxe">5. T. Invertido</button>
+            </div>
+            
+            <div id="body-content" class="bg-[#F9F8F6] p-10 max-w-5xl mx-auto rounded-lg shadow-inner text-left min-h-[500px]">
+                <!-- Contenido Dinámico con Imágenes Inyectado por JS -->
+            </div>
+        </div>
+    </section>
+    <!-- Section 4: ¿Qué me pongo? -->
+    <section id="que-me-pongo" class="section-padding bg-[#1A1A1A] text-white overflow-hidden relative">
+        <div class="absolute right-0 top-0 opacity-10 pointer-events-none">
+            <span class="text-[20rem] font-bold serif-font leading-none select-none">STYLE</span>
+        </div>
+        <div class="container mx-auto px-6 relative z-10">
+            <h2 class="text-4xl md:text-5xl serif-font mb-12 text-[#800020] text-center">4. ¿Qué me pongo?</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="bg-white/5 backdrop-blur-xl border border-white/10 p-12 rounded-sm text-center">
+                    <span class="text-[10px] uppercase tracking-[0.4em] text-white text-gray-300 mb-4 block">Asistente Virtual</span>
+                    <div id="outfit-display" class="text-3xl serif-font mb-4 h-20 flex items-center justify-center italic">"Haz clic para descubrir tu look"</div>
+                    <p id="outfit-details" class="text-gray-400 text-sm mb-10 h-12 opacity-0 transition-opacity duration-300"></p>
+                    <button onclick="generateLook()" class="bg-[#800020] text-white px-12 py-4 rounded-full text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-white hover:text-[#1A1A1A] transition transform active:scale-95 shadow-lg shadow-[#C5A059]/20">
+                        Generar Estilo
+                    </button>
+                </div>
+
+                <div class="border-t border-white/10 pt-12 mt-8">
+                    <span class="text-[10px] uppercase tracking-[0.4em] text-[#800020] mb-6 block font-bold">Únete a la Comunidad</span>
+                    <p class="text-sm text-gray-400 mb-8 max-w-lg mx-auto">Inspírate con otros lectores y comparte tu propia esencia. Síguenos y etiqueta tus looks.</p>
+                    
+                    <div class="flex flex-wrap justify-center gap-4 mb-8">
+                        <a href="https://instagram.com/explore/tags/eleganzamagazine" target="_blank" rel="noopener noreferrer" class="social-link flex items-center gap-3 px-6 py-3 rounded-full border border-white/20 bg-white/5 hover:bg-[#800020] hover:border-[#800020] hover:text-white text-gray-300">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            <span class="text-xs font-bold tracking-wider">@eleganzamagazine</span>
+                        </a>
+                        <a href="https://tiktok.com/tag/eleganzamagazine" target="_blank" rel="noopener noreferrer" class="social-link flex items-center gap-3 px-6 py-3 rounded-full border border-white/20 bg-white/5 hover:bg-[#800020] hover:border-[#800020] hover:text-white text-gray-300">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                            <span class="text-xs font-bold tracking-wider">@eleganzamagazine</span>
+                        </a>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <a href="#" class="social-link px-6 py-2 rounded-full text-xs font-bold tracking-widest text-[#800020] border border-[#800020]/40 hover:bg-[#800020] hover:text-white transition-colors">
+                            #conectacontuesencia
+                        </a>
+                        <a href="#" class="social-link px-6 py-2 rounded-full text-xs font-bold tracking-widest text-[#800020] border border-[#800020]/40 hover:bg-[#800020] hover:text-white transition-colors">
+                            #eleganzamagazine
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 5: Noticias -->
+    <section id="noticias" class="section-padding bg-white">
+        <div class="container mx-auto px-6 reveal">
+            <h2 class="text-4xl md:text-5xl title-lux mb-16 text-center">5. Noticias actuales</h2>
+            <div class="max-w-4xl mx-auto divide-y divide-gray-100">
+                <div class="news-item py-8 cursor-pointer flex justify-between items-center group" onclick="openNews(0)">
+                    <div class="flex items-center gap-6">
+                        <img src="assets/IMG/modaycienciauncrucedecaminos.png" alt="[Imagen de Moda y Ciencia]" class="w-20 h-20 object-cover rounded shadow-sm group-hover:scale-105 transition-transform">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-[#800020] font-bold">Marzo 2025 • Ciencia & Lujo</span>
+                            <h3 class="text-2xl title-lux mt-1 group-hover:text-[#800020] transition-colors uppercase">Moda y ciencia: Un cruce de caminos</h3>
+
+                        </div>
+                    </div>
+                    <span class="text-2xl group-hover:translate-x-2 transition-transform text-[#800020]">&rarr;</span>
+                </div>
+                <div class="news-item py-8 cursor-pointer flex justify-between items-center group" onclick="openNews(1)">
+                    <div class="flex items-center gap-6">
+                        <img src="assets/IMG/desfilea3.000metrosguessenlosalpessuizos.png" alt="[Imagen de Desfile Alpes]" class="w-20 h-20 object-cover rounded shadow-sm group-hover:scale-105 transition-transform">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-[#800020] font-bold">Marzo 2025 • Eventos</span>
+                            <h3 class="text-2xl title-lux mt-1 group-hover:text-[#800020] transition-colors uppercase">Desfile a 3.000 metros: Guess en los alpes</h3>
+                        </div>
+                    </div>
+                    <span class="text-2xl group-hover:translate-x-2 transition-transform text-[#800020]">&rarr;</span>
+                </div>
+                <div class="news-item py-8 cursor-pointer flex justify-between items-center group" onclick="openNews(2)">
+                    <div class="flex items-center gap-6">
+                        <img src="assets/IMG/modainclusivaautoestimaydiversidadenchina.png" alt="[Imagen de Moda Inclusiva]" class="w-20 h-20 object-cover rounded shadow-sm group-hover:scale-105 transition-transform">
+                        <div>
+                            <span class="text-[10px] uppercase tracking-widest text-[#800020] font-bold">Feb 2025 • Sociedad</span>
+                            <h3 class="text-2xl title-lux mt-1 group-hover:text-[#800020] transition-colors uppercase">Moda Inclusiva: Diversidad en China</h3>
+                        </div>
+                    </div>
+                    <span class="text-2xl group-hover:translate-x-2 transition-transform text-[#800020]">&rarr;</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Noticias -->
+    <div id="news-modal" onclick="closeNews()">
+        <div class="bg-white max-w-2xl w-full max-h-[85vh] overflow-y-auto p-10 md:p-16 rounded-sm shadow-2xl relative" onclick="event.stopPropagation()">
+            <button onclick="closeNews()" class="absolute top-6 right-8 text-3xl hover:text-[#800020] transition">&times;</button>
+            <div id="modal-content" class="content-block">
+                <!-- El contenido se inyecta por JS -->
+            </div>
+        </div>
+    </div>
+
+
+    <!-- FOOTER  -->
+    <footer class="eleganza-pattern-bg text-white py-20 relative overflow-hidden">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 border-b border-white/10 pb-12 mb-12">
+
+        <div class="absolute top-0 right-0 opacity-[0.03] text-[15vw] font-bold serif-font leading-none select-none pointer-events-none translate-x-1/4 -translate-y-1/4">
+            ELEGANZA
+        </div>
+              </div>
+                    </div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-20">
+                
+                <!-- Columna Marca -->
+                <div class="lg:col-span-5 flex flex-col items-start">
+                    <h2 class="text-5xl serif-font tracking-[0.2em] mb-6 uppercase text-[#800020]">Eleganza</h2>
+                    <p class="text-gray-400 max-w-sm mb-8 leading-relaxed italic">
+                        Inspirando la autenticidad a través de la moda.
+                    </p>
+                    <div class="flex gap-6">
+                        <a href="#" class="text-white hover:text-[#800020] transition-colors"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+                        <a href="#" class="text-white hover:text-[#C5A059] transition-colors"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.951-7.252 4.168 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.367 18.618 0 12.017 0z"/></svg></a>
+                        <a href="#" class="text-white hover:text-[#C5A059] transition-colors"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
+                    </div>
+                </div>
+
+                <!-- Columna Navegación -->
+                <div class="lg:col-span-3">
+                    <h4 class="text-xs uppercase tracking-[0.4em] text-[#800020] mb-8 font-bold">Explorar</h4>
+                    <ul class="space-y-4 text-sm tracking-wide">
+                        <li><a href="#la-moda" class="footer-link">La Moda</a></li>
+                        <li><a href="#tendencias" class="footer-link">Tendencias</a></li>
+                        <li><a href="#tipos-de-cuerpos" class="footer-link">Tipos de Cuerpos</a></li>
+                        <li><a href="#que-me-pongo" class="footer-link">¿Qué me pongo?</a></li>
+                        <li><a href="#noticias" class="footer-link">Noticias Actuales</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna Créditos -->
+                <div class="lg:col-span-4">
+                    <h4 class="text-xs uppercase tracking-[0.4em] text-[#800020] mb-8 font-bold">Dirección Editorial</h4>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Editora Jefe</p>
+                            <p class="text-sm font-bold tracking-widest text-white"> Aroa Arévalo Abascal</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-gray-500 uppercase tracking-widest mb-1">Publicación Digital</p>
+                            <p class="text-sm font-bold tracking-widest text-white"> www.eleganzamagazine.com</p>
+                            <a href="https://www.eleganzamagazine.com" class="text-sm text-[#1A1A1A] hover:text-white transition-colors underline underline-offset-4 decoration-1">www.eleganzamagazine.com</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Línea Final Copyright -->
+            <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-[9px] uppercase tracking-[0.3em] text-gray-500">
+                    ©️ <span class="current-year"></span> Eleganza Editorial Unit. Todos los derechos reservados.
+                </p>
+                <div class="flex gap-8 text-[9px] uppercase tracking-[0.3em] text-gray-500">
+                    <a href="#" class="hover:text-white transition-colors">Privacidad</a>
+                    <a href="#" class="hover:text-white transition-colors">Términos</a>
+                    <a href="#" class="hover:text-white transition-colors">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+        const apiKey = ""; 
+
+        const newsData = [
+            {
+                title: "MODA Y CIENCIA: UN CRUCE DE CAMINOS",
+                image: "assets/IMG/modaycienciauncrucedecaminos.png",
+                body: `<p class="mb-6">En un giro inesperado pero profundamente simbólico, la casa italiana <strong>Prada</strong> ha colaborado con <strong>Axiom Space</strong> para el desarrollo de los trajes espaciales AxEMU que serán utilizados en la misión Artemis III de la NASA.</p>
+                       <p class="mb-6">Esta misión no es una más: llevará a la primera mujer y a la primera persona de color al polo sur lunar, marcando un momento histórico en la exploración espacial.</p>
+                       <h4 class="title-lux text-xl mb-4 text-[#800020]">¿Qué tiene que ver la moda con el espacio?</h4>
+                       <p class="mb-6">Mucho más de lo que parece. El diseño de un traje espacial no es únicamente una cuestión técnica. Debe permitir movilidad, resistencia a temperaturas extremas, ergonomía, protección y confort en condiciones absolutamente hostiles. Aquí es donde entra el conocimiento textil, la innovación en materiales y la experiencia en diseño estructural.</p>
+                       <p class="mb-6">La participación de Prada demuestra que la moda es también ingeniería, investigación y tecnología aplicada al cuerpo humano. Esta colaboración simboliza cómo el diseño puede trascender la estética y convertirse en funcionalidad avanzada.</p>
+                       <p class="italic">La moda ya no solo viste cuerpos en la Tierra: ahora también acompaña a la humanidad en su exploración del universo.</p>`
+            },
+            {
+                title: "DESFILE A 3.000 METROS: GUESS EN LOS ALPES SUIZOS",
+                image: "assets/IMG/desfilea3.000metrosguessenlosalpessuizos.png",
+                body: `<p class="mb-6">La firma estadounidense <strong>Guess</strong> decidió romper con la tradicional pasarela urbana y organizar un desfile en <strong>Glacier 3000</strong>, en los Alpes suizos, a más de 3.000 metros de altitud.</p>
+                       <p class="mb-6">El evento formó parte de su iniciativa “The Winter Project” y presentó una cápsula especial de esquí invernal.</p>
+                       <p class="mb-6">Lo que hace especial esta noticia no es solo la altura, sino el mensaje: la moda se integra en el entorno natural, dialoga con el paisaje y convierte el desfile en una experiencia sensorial completa.</p>
+                       <p class="mb-6">Modelos caminando sobre nieve, el Peak Walk conectando cumbres alpinas, el frío real como parte del concepto. Aquí la ropa no solo se muestra: se vive.</p>
+                       <h4 class="title-lux text-xl mb-4 text-[#800020]">Este tipo de eventos reflejan una tendencia clara en la industria:</h4>
+                       <ul class="list-disc pl-5 mb-6 space-y-2">
+                           <li>Búsqueda de experiencias únicas.</li>
+                           <li>Marketing emocional.</li>
+                           <li>Escenarios que generen impacto visual global.</li>
+                       </ul>
+                       <p class="italic">La moda ya no quiere solo espectadores; quiere crear momentos memorables.</p>`
+            },
+            {
+                title: "MODA INCLUSIVA: AUTOESTIMA Y DIVERSIDAD EN CHINA",
+                image: "assets/IMG/modainclusivaautoestimaydiversidadenchina.png",
+                body: `<p class="mb-6">Desde Cantón, la diseñadora <strong>Amanda Yao</strong> está redefiniendo los estándares tradicionales de belleza en China, donde históricamente han predominado ideales muy restrictivos: extrema delgadez, piel clara y rasgos delicados.</p>
+                       <p class="mb-6">Su propuesta es clara: moda inclusiva que celebre todas las tallas y cuerpos. Más allá de diseñar ropa, Yao promueve <strong>autoestima</strong>. Sus colecciones buscan que cada mujer encuentre opciones que la representen y la hagan sentir válida, sin necesidad de ajustarse a un canon impuesto.</p>
+                       <h4 class="title-lux text-xl mb-4 text-[#800020]">Un cambio de paradigma:</h4>
+                       <p class="mb-6">La moda comienza a entender que la diversidad no es una tendencia pasajera, sino una necesidad social. Cada vez más marcas incorporan:</p>
+                       <ul class="list-disc pl-5 mb-6 space-y-2">
+                           <li>Ampliación de tallas.</li>
+                           <li>Campañas con modelos reales.</li>
+                           <li>Narrativas centradas en la aceptación corporal.</li>
+                       </ul>
+                       <p class="italic">La inclusión deja de ser discurso para convertirse en acción.</p>`
+            }
+        ];
+
+        function openNews(index) {
+            const data = newsData[index];
+            document.getElementById('modal-content').innerHTML = `
+                <h3 class="text-2xl md:text-4xl title-lux mb-8">${data.title}</h3>
+                <div class="text-gray-800 leading-relaxed text-lg">${data.body}</div>
+            `;
+            document.getElementById('news-modal').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeNews() {
+            document.getElementById('news-modal').classList.remove('open');
+            document.body.style.overflow = 'auto';
+        }
+
+        const bodyTypes = {
+            reloj: { 
+                title: "1. CUERPO RELOJ DE ARENA", 
+                image: "assets/IMG/cuerporelojdearena.png",
+                how: "Se caracteriza por tener los hombros y las caderas alineados y una cintura claramente definida. Es una silueta equilibrada de forma natural, donde la proporción entre parte superior e inferior es armónica.",
+                goal: "Mantener ese equilibrio natural y resaltar la cintura sin ocultarla. La clave es no romper la proporción que ya existe.",
+                works: "Funcionan muy bien las prendas que marcan la cintura, como vestidos entallados, cinturones y blazers ajustados. Las faldas lápiz o de corte A siguen la forma natural del cuerpo sin desproporcionarlo. Los pantalones de cintura alta estilizan y alargan la figura. Los escotes en V o redondos ayudan a mantener la armonía en la parte superior.",
+                avoid: "Es mejor evitar prendas demasiado sueltas o sin forma que oculten la cintura, ya que pueden hacer que la silueta pierda su definición y parezca más recta."
+            },
+            rectangulo: { 
+                title: "2. CUERPO RECTANGULAR",
+                image: "assets/IMG/cuerporectangular.png", 
+                how: "En este tipo de cuerpo, los hombros, la cintura y las caderas tienen medidas similares. No hay una curva muy marcada en la zona de la cintura, por lo que la figura tiende a verse más lineal.",
+                goal: "Crear visualmente curvas y dar sensación de mayor definición en la cintura.",
+                works: "Favorecen las prendas que añaden volumen estratégico o marcan la cintura, como chaquetas con cinturón, tops peplum o vestidos con corte en la cintura. Las faldas plisadas o con vuelo aportan forma en la parte inferior. Los escotes asimétricos o en forma de corazón rompen la línea recta del torso. Los jeans con bolsillos traseros decorativos pueden dar más volumen a la cadera.",
+                avoid: "Las prendas excesivamente rectas o muy sueltas pueden reforzar la estructura lineal del cuerpo, haciendo que la silueta se vea aún más plana."
+            },
+            manzana: { 
+                title: "3. CUERPO OVALADO", 
+                image: "assets/IMG/cuerpoovalado.png",
+                how: "Se caracteriza por concentrar mayor volumen en la zona abdominal. En muchos casos, las piernas y brazos pueden ser más estilizados en comparación con el torso.",
+                goal: "Estilizar visualmente la zona central del cuerpo y alargar la figura creando líneas verticales.",
+                works: "Favorecen las prendas con corte imperio (justo debajo del busto), ya que desplazan la atención hacia la parte superior. Los escotes en V ayudan a alargar el torso visualmente. Los drapeados suaves pueden disimular el volumen sin marcarlo. Los pantalones de cintura alta y corte recto estilizan las piernas y equilibran proporciones.",
+                avoid: "Conviene evitar prendas demasiado ajustadas en la zona abdominal o estampados grandes en esa área, ya que pueden acentuar más el volumen."
+            },
+            triangulo: { 
+                title: "4. CUERPO TRIANGULAR (PERA)", 
+                image: "assets/IMG/cuerpotriangular.png",
+                how: "En esta silueta, las caderas son más anchas que los hombros. La parte inferior del cuerpo tiene mayor protagonismo visual que la superior.",
+                goal: "Equilibrar la figura aportando más volumen o atención a la parte superior.",
+                works: "Favorecen las blusas con detalles, volantes o colores claros que llamen la atención hacia arriba. Los escotes en V o tipo barco ayudan a ensanchar visualmente los hombros. Los pantalones y faldas de colores oscuros o corte recto suavizan la zona de la cadera. Las chaquetas que terminan por encima de las caderas ayudan a no acentuar la parte más ancha.",
+                avoid: "Es mejor evitar faldas muy ajustadas o prendas que añadan volumen extra en la zona de las caderas."
+            },
+            invertido: { 
+                title: "5. CUERPO TRIÁNGULO INVERTIDO", 
+                image: "assets/IMG/cuerpotrianguloinvertido.png",
+                how: "Se caracteriza por tener los hombros más anchos que las caderas. La parte superior del cuerpo tiene mayor presencia visual que la inferior.",
+                goal: "Equilibrar la figura añadiendo volumen en la parte inferior y suavizando visualmente los hombros.",
+                works: "Favorecen las faldas con vuelo o plisadas que aporten volumen abajo. Los pantalones con detalles o colores llamativos también ayudan a equilibrar. Los escotes en V profundos o en U afinan visualmente los hombros. Los blazers estructurados sin hombreras exageradas suavizan la parte superior.",
+                avoid: "Conviene evitar hombreras marcadas, mangas con mucho volumen o detalles llamativos en los hombros, ya que aumentan visualmente su anchura."
+  }
+        };
+const trends = {
+
+colores: {
+title: "COLORES DE TEMPORADA",
+text: `
+<p><strong>Burdeos:</strong> El color estrella del invierno. Elegante, intenso y perfecto para abrigos o vestidos satinados.</p>
+
+<p><strong>Gris:</strong> Desde el gris perla al antracita, aporta modernidad y sobriedad. Ideal para trajes sastre.</p>
+
+<p><strong>Marrón:</strong> Tonos chocolate que evocan lujo silencioso. Muy presente en cuero y prendas de punto.</p>
+
+<p><strong>Verde oscuro:</strong> Sofisticado y elegante. Sustituye al negro en muchos estilismos.</p>
+
+<p><strong>Verde oliva:</strong> Relajado y natural, perfecto para prendas utilitarias y cargo.</p>
+
+<p><strong>Beige:</strong> Base del armario cápsula. Atemporal, minimalista y versátil.</p>
+`
+},
+
+texturas: {
+title: "ESTAMPADOS Y TEXTURAS",
+text: `
+<p><strong>Denim:</strong> El total look denim domina la temporada.</p>
+
+<p><strong>Polipiel:</strong> Aporta carácter y rebeldía en pantalones, blazers o faldas.</p>
+
+<p><strong>Pelo sintético:</strong> Glamour y dramatismo en abrigos y cuellos.</p>
+
+<p><strong>Satén:</strong> Elegante y fluido, presente en vestidos lenceros y blusas.</p>
+
+<p><strong>Encaje:</strong> Romántico pero moderno, combinado con piezas estructuradas.</p>
+
+<p><strong>Animal Print:</strong> El leopardo vuelve como acento poderoso.</p>
+
+<p><strong>Rayas diplomáticas:</strong> Inspiradas en la sastrería clásica.</p>
+
+<p><strong>Cuadros:</strong> Tartán y príncipe de Gales dominan abrigos y blazers.</p>
+
+<p><strong>Ante:</strong> Textura retro perfecta para chaquetas cortas.</p>
+`
+},
+
+estilos: {
+title: "ESTILOS",
+text: `
+<p><strong>Boho Chic:</strong> Prendas sueltas, encajes y cinturones grandes con aire relajado.</p>
+
+<p><strong>Total Denim:</strong> Look completo en denim que mezcla rebeldía y versatilidad.</p>
+
+<p><strong>Bussy:</strong> Estilo audaz con cortes vanguardistas que empoderan.</p>
+
+<p><strong>Old Money:</strong> Elegancia discreta basada en calidad y sofisticación atemporal.</p>
+`
+},
+
+accesorios: {
+title: "ACCESORIOS",
+text: `
+<p><strong>Maxi joyas:</strong> Pendientes grandes y collares llamativos.</p>
+
+<p><strong>Capas:</strong> Movimiento y dramatismo en cualquier look.</p>
+
+<p><strong>Balaclava:</strong> Accesorio urbano inesperado.</p>
+
+<p><strong>Bailarinas:</strong> Clásicas y cómodas con estilo minimalista.</p>
+
+<p><strong>Mary Jane:</strong> Zapato femenino con aire retro.</p>
+
+<p><strong>Maxi bolsos:</strong> Bolsos grandes dominan el street style.</p>
+
+<p><strong>Cuellos de pelo:</strong> Añaden lujo instantáneo.</p>
+`
+}
+
+};
+
+
+function updateTrend(type, btn){
+
+const data = trends[type];
+
+document.querySelectorAll('.trend-btn').forEach(b => b.classList.remove('active'));
+if(btn) btn.classList.add('active');
+
+document.getElementById("trend-content").innerHTML = `
+<h4 class="text-4xl title-lux mb-6">${data.title}</h4>
+<div class="text-gray-700 leading-relaxed space-y-4 text-lg">
+${data.text}
+</div>
+`;
+
+}
+
+window.addEventListener("load", ()=>{
+updateTrend("colores");
+});
+
+        function updateBodyType(type, btn) {
+            const data = bodyTypes[type];
+            document.querySelectorAll('.body-btn').forEach(b => b.classList.remove('active'));
+            if(btn) btn.classList.add('active');
+
+            const content = document.getElementById('body-content');
+            content.style.opacity = 0;
+            setTimeout(() => {
+                content.innerHTML = `
+                    <div class="body-card-section space-y-10">
+                        <h4 class="text-4xl title-lux border-b border-[#800020]/20 pb-4">${data.title}</h4>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                            <div class="space-y-6">
+                                <div>
+                                    <h5 class="text-xs uppercase tracking-widest text-[#800020] font-bold mb-3">Cómo es:</h5>
+                                    <div class="text-gray-700 leading-relaxed text-lg">
+                                        <img src="${data.image}" alt="${data.title}" class="body-type-img" onerror="this.style.display='none'">
+                                        <p>${data.how}</p>
+                                    </div>
+                                </div>
+                                <div class="bg-white p-6 rounded-sm border-l-4 border-[#800020] shadow-sm">
+                                    <h5 class="text-xs uppercase tracking-widest text-[#800020] font-bold mb-3">Objetivo al vestir:</h5>
+                                    <p class="text-gray-700 italic text-lg">${data.goal}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div class="bg-white p-8 border border-gray-100 rounded-sm shadow-sm">
+                                    <h5 class="text-xs uppercase tracking-widest text-[#800020] font-bold mb-4">Qué prendas funcionan:</h5>
+                                    <p class="text-gray-600 leading-relaxed">${data.works}</p>
+                                </div>
+                                <div class="bg-red-50 p-8 border border-red-100 rounded-sm">
+                                    <h5 class="text-xs uppercase tracking-widest text-red-900 font-bold mb-4">Qué evitar:</h5>
+                                    <p class="text-gray-600 leading-relaxed">${data.avoid}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                content.style.opacity = 1;
+            }, 200);
+        }
+
+        // Resto de lógica de navegación, noticias y charts igual que el anterior...
+        function toggleMenu() {
+            document.getElementById('side-menu').classList.toggle('open');
+            document.getElementById('menu-overlay').classList.toggle('open');
+        }
+
+        window.onload = function() {
+
+document.querySelectorAll('.current-year').forEach(el => el.textContent = new Date().getFullYear());
+
+updateBodyType('reloj');
+
+new Chart(document.getElementById('philosophyChart').getContext('2d'), {
+type: 'radar',
+data: {
+labels: ['Identidad', 'Cultura', 'Emoción', 'Sociedad', 'Estilo'],
+datasets: [{
+data: [98,85,95,80,100],
+backgroundColor: 'rgba(128,0,32,0.1)',
+borderColor: '#800020',
+pointBackgroundColor: '#800020',
+borderWidth: 1
+}]
+},
+options: {
+maintainAspectRatio: false,
+scales: { r: { ticks: { display: false } } },
+plugins: { legend: { display: false } }
+}
+});
+
+window.addEventListener("scroll", () => {
+document.querySelectorAll(".reveal").forEach(el => {
+if (el.getBoundingClientRect().top < window.innerHeight - 50)
+el.classList.add("active");
+});
+});
+
+};
+        function generateLook() {
+            const looks = [
+                { t: "Cápsula Burdeos", d: "Blazer borgoña + Camisa de seda blanca + Pantalón negro de sastre." },
+                { t: "Monocromo Luxe", d: "Vestido midi en tono vino + Botas de piel altas + Labial burdeos." }
+            ];
+            const look = looks[Math.floor(Math.random()*looks.length)];
+            document.getElementById('outfit-display').innerText = look.t;
+            const text = document.getElementById('outfit-details');
+            text.innerText = look.d;
+            text.style.opacity = 1;
+        }
+
+    </script>
+</body>
+</html>
